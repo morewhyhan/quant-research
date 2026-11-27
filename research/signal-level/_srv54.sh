@@ -1,0 +1,1 @@
+docker exec freqtrade grep -rn "enable_ws\|ws_enabled" /freqtrade/freqtrade/ --include=*.py | head -12

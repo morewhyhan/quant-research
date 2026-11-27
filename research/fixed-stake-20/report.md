@@ -45,9 +45,10 @@
 - `FixedStakeGuardMixin`（权益低于 N 倍固定额就停手）**默认关闭**（`stake_guard_multiple = 0.0`）。原因是硬停会造成死锁：停手之后永远没有机会赚回来。回测时该 guard 设为 3.0，但从未触发，因此记录的结果与当前设置等价。
 - `CryptoOnlyMixin` 拒绝 OKX 上的代币化股票（`instCategory != "1"`），因为按成交量取前 200 会混进 SAMSUNG、TQQQ 这类标的。
 
-## 3 币池：每月滚动
+## 3 币池：每月滚动（实盘为每周）
 
 这是本次与以往所有回测最大的区别——以前是「整年一个静态名单」，现在是「每月换一次名单」。
+（实盘改成**每周**刷新：用户要求更及时地跟上新上币，操作方式与月度相同，只是周期 7 天，见 [deploy.md](deploy.md) 第 9 节。）
 
 ### 3.1 名单怎么来
 
@@ -214,6 +215,12 @@ python research/signal-level/_exp200.py     # 生成 summary.json 与 trades.csv
 
 ## 8 部署注意
 
-- 服务器当前跑的仍是 `E0V1E64_V26_F40SCALED_LIVE`（地板 288.74 + 40%），**未切换**到本定版。
-- 若切换，固定额应按「起始资金的 20%」设定：288 USDT 的账户就是 **57.7 USDT**，而不是 200。
-- 币池在实盘用 `VolumePairList`（`number_assets=240`、`sort_key=quoteVolume`、`refresh_period=86400`、`lookback_timeframe=1d`、`lookback_period=30`）自动刷新，配合 `CryptoOnlyMixin` 排除代币化股票。
+**完整操作手册见 [deploy.md](deploy.md)**（服务器路径、22 个文件清单、配置改动、币池脚本原理、8 项验证、每周 cron、回滚、故障排查）。这里只留要点：
+
+- 2026-11-27 已切换上线：`E0V1E64_V26_FIXED200_LIVE`，服务器余额 179.53 → 固定额 **35.9 USDT**（= 20%）。
+  以后换账户只改这一个数：`stake_floor = 余额 × 0.20`，其余参数不动。
+- 实盘币池**不用** freqtrade 的 `VolumePairList`：OKX 的 OHLCV `volume` 已经是币本位数量，而该插件只在
+  `ohlcv_volume_currency == "base"` 时才乘价格，OKX 没有这个 `_ft_has` 键 → 它把「币的数量」当成交额，
+  低价币（PEPE/SHIB/BONK）霸榜。改用 `refresh_pool.py` 算好前 200 写进 `pair_whitelist` + `StaticPairList`。
+- 刷新频率：**每周一次**（周一 01:20 UTC，cron + 脚本自动重启），不是每月。
+- 黑名单 250 条代币化股票/指数（OKX `instCategory` 为 `3`/`4` 的标的），策略侧 `CryptoOnlyMixin` 是第二道拦截。

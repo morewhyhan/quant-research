@@ -1,0 +1,1 @@
+docker cp /tmp/_pos.py freqtrade:/tmp/_pos.py && docker exec freqtrade python3 /tmp/_pos.py 2>&1 | tail -20

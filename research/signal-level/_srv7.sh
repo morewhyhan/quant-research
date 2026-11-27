@@ -1,1 +1,2 @@
-mkdir -p /root/ft_userdata/user_data/_v3pull && cp /root/ft_userdata/my-strategies/E0V1E_v3/E0V1E_v3.py /root/ft_userdata/my-strategies/E0V1E_v3/E0V1E_v3.json /root/ft_userdata/user_data/_v3pull/ && ls -la /root/ft_userdata/user_data/_v3pull/
+scp -o StrictHostKeyChecking=no /mnt/c/Users/why/Desktop/ft_userdata/quant-research/research/signal-level/_pl.py root@162.211.183.120:/tmp/_pl.py
+ssh -o StrictHostKeyChecking=no root@162.211.183.120 "docker cp /tmp/_pl.py freqtrade:/tmp/_pl.py && docker exec freqtrade python3 /tmp/_pl.py"

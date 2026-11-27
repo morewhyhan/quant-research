@@ -1,0 +1,1 @@
+docker logs --since 10m freqtrade 2>&1 | grep -E "pairlistmanager|VolumePairList|Pairs|whitelist|Whitelist|No pairs|mark price|Using " | head -30

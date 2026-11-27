@@ -1,0 +1,1 @@
+echo hello; docker ps --format '{{.Names}} {{.Status}}'; docker exec freqtrade python3 -c "print('py-ok')"

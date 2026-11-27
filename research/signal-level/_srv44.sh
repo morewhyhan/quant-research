@@ -1,0 +1,1 @@
+docker exec freqtrade python3 /freqtrade/user_data/refresh_pool.py --dry-run 2>&1 | tail -32

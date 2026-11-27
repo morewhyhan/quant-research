@@ -1,0 +1,1 @@
+docker logs --since 8m freqtrade 2>&1 | grep -vE "exchange_ws" | tail -40

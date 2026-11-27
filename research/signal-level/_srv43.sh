@@ -1,0 +1,1 @@
+docker exec freqtrade grep -n -B6 -A12 "PercentChangePairList" /freqtrade/freqtrade/constants.py

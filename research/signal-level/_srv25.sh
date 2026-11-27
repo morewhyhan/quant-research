@@ -1,0 +1,2 @@
+scp -o StrictHostKeyChecking=no /mnt/c/Users/why/Desktop/ft_userdata/quant-research/research/signal-level/_ft_has.py root@162.211.183.120:/tmp/_ft_has.py
+ssh -o StrictHostKeyChecking=no root@162.211.183.120 "docker cp /tmp/_ft_has.py freqtrade:/tmp/_ft_has.py && docker exec freqtrade python3 /tmp/_ft_has.py"
