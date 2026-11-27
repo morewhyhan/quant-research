@@ -45,6 +45,8 @@
 | 币池脚本 | `/root/ft_userdata/user_data/refresh_pool.py`（容器内 `/freqtrade/user_data/refresh_pool.py`） |
 | 每周刷新 | `/root/ft_userdata/weekly_pool.sh` + crontab |
 | 接口 | `http://127.0.0.1:8080`，basic auth 用户名 `freqtrader` 密码 `123`（**用户名是 freqtrader，不是 freqtrade**） |
+| 机器规格 | **3.9 GB 内存 / 97 GB 磁盘（已用 50%）**，同机还跑着 4 个别的容器（inkandclause、deploy-core-1、deploy-astrbot-1、deploy-napcat-1） |
+| Swap | `/swapfile` 4 GB（2026-11-27 建立，已写入 `/etc/fstab` 开机自挂）。内存紧张，**不要删** |
 
 容器里跑的命令（写在 entrypoint 里）：
 
@@ -301,6 +303,10 @@ tail -50 /root/ft_userdata/user_data/logs/pool_refresh.log   # 下次触发后�
 **手动跑一次验证**：`bash /root/ft_userdata/weekly_pool.sh; tail -30 .../pool_refresh.log`
 —— 应看到 `refresh rc=0`、新 whitelist、以及重启后心跳恢复。
 
+> 2026-11-27 已安装并核对：`crontab -l` 有且只有这一条，`systemctl is-active cron` = `active`。
+> 注意：**每周重启容器会让当周新开的持仓被 freqtrade 重新接续管理**（不会平仓），但如果那一刻正好在启动，
+> 会有几十秒无法下单。放在周一凌晨就是为避开波动。
+
 **每周要人工看一眼的只有三行**：`refresh rc=0`、whitelist 数量 200、重启后心跳是否有新条目。
 
 ---
@@ -333,7 +339,8 @@ docker compose up -d freqtrade
 | API 401 | 用户名写错 | 是 `freqtrader` 不是 `freqtrade` |
 | 开单金额远小于 35.9 | 权益太低触发 60% 上限，或 `stake_amount` 不是 unlimited | 查 `/api/v1/status`、config |
 | 日志每 5 分钟刷 `WebSocket port 8443 will be retired soon` / `Exception in continuously_async_watch_ohlcv` | OKX 的 ws 端口公告导致重连，ccxt 层噪声 | 已知问题，不影响 REST 下单与心跳（旧部署同样存在）；若日后支持关闭 ws，可置 `exchange.enable_ws=false` |
-| SSH 连不上（banner exchange timeout） | 服务器网络/负载抖动 | 等几分钟重试；本次部署中途出现过一次，自行恢复 |
+| SSH 能连 TCP 但不回 banner（`Connection timed out during banner exchange`） | 机器本身卡住（本次实测：重启前延迟从 53 ms 涨到 150 ms、443 也无响应） | **只能从 VPS 面板重启**。2026-11-27 就是这样恢复的：重启后内核从 5.15.0-198 升到 5.15.0-204，同时我加了 4 GB swap |
+| 整机反复重启 | 3.9 GB 内存 + 5 个容器，无 swap | 已加 4 GB swap；仍不够就把 freqtrade 之外的容器停掉 |
 
 ---
 
@@ -345,6 +352,9 @@ docker compose up -d freqtrade
 2. OKX ws 噪声（第 11 节最后两行），不影响交易但会淹没日志。
 3. 首周要人工核对：实际开单金额是否 ≈ 35.9 × 倍数、单笔是否被 60% 上限压过、`force_exit` 是否再现
    （旧部署出现过 14 笔 `force_exit`，合计 −227 USDT，原因未查清）。
+4. **内存**：3.9 GB 跑 5 个容器偏紧。已加 4 GB swap；如果还出现卡死，下一步是关掉 OKX 的 websocket
+   （config 里 `exchange.enable_ws: false`，freqtrade 2026.6 的 `exchange.py:286`
+   会读这个键，关掉后走 REST 轮询）。还没实测过效果，动之前要先观察一天。
 
 ---
 
@@ -352,4 +362,5 @@ docker compose up -d freqtrade
 
 | 日期 | 变更 |
 | --- | --- |
-| 2026-11-27 | 首次部署 `E0V1E64_V26_FIXED200_LIVE`（stake_floor = 179.53 × 20% = 35.9）；旧目录归档；币池改为 `refresh_pool.py` + `StaticPairList`；每周一 01:20 UTC 自动重排 |
+| 2026-11-27 | 首次部署 `E0V1E64_V26_FIXED200_LIVE`（stake_floor = 179.53 × 20% = 35.9）；旧目录归档；币池改为 `refresh_pool.py` + `StaticPairList`；每周一 01:20 UTC 自动重排（cron 已装） |
+| 2026-11-27 23:21 | 机器从面板重启（内核 198→204）后加 4 GB swap；策略文件更新为 35.9 并重启；首笔实盘 PIEVERSE 空单，stake 38.31（= 35.9 × 1.07，占权益 21.4%） |

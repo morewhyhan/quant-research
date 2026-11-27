@@ -217,7 +217,8 @@ python research/signal-level/_exp200.py     # 生成 summary.json 与 trades.csv
 
 **完整操作手册见 [deploy.md](deploy.md)**（服务器路径、22 个文件清单、配置改动、币池脚本原理、8 项验证、每周 cron、回滚、故障排查）。这里只留要点：
 
-- 2026-11-27 已切换上线：`E0V1E64_V26_FIXED200_LIVE`，服务器余额 179.53 → 固定额 **35.9 USDT**（= 20%）。
+- 2026-11-27 已切换上线并验证：`E0V1E64_V26_FIXED200_LIVE`，服务器余额 179.53 → 固定额 **35.9 USDT**（= 20%）。
+  首笔实盘 2026-11-27 15:23 UTC PIEVERSE 空单，stake 38.31 USDT = 35.9 × 1.07，占权益 21.4%；白名单 200 个、队首 BTC/ETH/ZEC/SOL/XRP。
   以后换账户只改这一个数：`stake_floor = 余额 × 0.20`，其余参数不动。
 - 实盘币池**不用** freqtrade 的 `VolumePairList`：OKX 的 OHLCV `volume` 已经是币本位数量，而该插件只在
   `ohlcv_volume_currency == "base"` 时才乘价格，OKX 没有这个 `_ft_has` 键 → 它把「币的数量」当成交额，
