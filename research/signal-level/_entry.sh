@@ -1,0 +1,2 @@
+#!/bin/bash
+ssh root@162.211.183.120 'cat /root/ft_userdata/user_data/entrypoint_ai_lstm.sh; echo "=== ps"; docker exec freqtrade ps aux | head -5; echo "=== cmdline"; docker inspect -f "{{json .Config.Cmd}} {{json .Config.Entrypoint}}" freqtrade'

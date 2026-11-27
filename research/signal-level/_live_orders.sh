@@ -1,0 +1,2 @@
+#!/bin/bash
+ssh -o StrictHostKeyChecking=no root@162.211.183.120 'docker exec freqtrade sqlite3 /tmp/a.sqlite "select ft_order_side, status, count(*) from orders group by 1,2;"; echo ===; docker exec freqtrade sqlite3 /tmp/a.sqlite "select count(*) from trades;"; echo ===; docker exec freqtrade sqlite3 /tmp/a.sqlite "select ft_order_side, count(*) from orders where status!="closed" group by 1;"'

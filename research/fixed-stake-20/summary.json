@@ -1,0 +1,244 @@
+{
+ "strategy": "E0V1E64_V26_FIXED200",
+ "period": "2025-01-01..2026-11-30",
+ "start_equity": 1000,
+ "fixed_stake": 200,
+ "stake_cap_ratio": 0.6,
+ "pair_pool": "monthly top-200 by OKX quote volume, refreshed each month",
+ "trades": 2302,
+ "final_equity": 2978.19,
+ "ret_pct": 197.82,
+ "max_dd_pct": -14.67,
+ "min_equity": 995.22,
+ "max_consecutive_losses": 14,
+ "winrate_pct": 72.94,
+ "avg_profit_ratio_pct": 0.276,
+ "avg_stake": 243.84,
+ "years": {
+  "2025": {
+   "trades": 926,
+   "final": 2140.34,
+   "ret_pct": 114.03,
+   "max_dd_pct": -14.67,
+   "winrate_pct": 76.46,
+   "avg_profit_ratio_pct": 0.454,
+   "min_equity": 995.22
+  },
+  "2026": {
+   "trades": 1376,
+   "final": 1837.86,
+   "ret_pct": 83.79,
+   "max_dd_pct": -21.95,
+   "winrate_pct": 70.57,
+   "avg_profit_ratio_pct": 0.155,
+   "min_equity": 965.24
+  }
+ },
+ "monthly": {
+  "2025-01": {
+   "trades": 57,
+   "profit_usdt": 37.61,
+   "end_equity": 1037.61,
+   "ret_pct": 3.76
+  },
+  "2025-02": {
+   "trades": 77,
+   "profit_usdt": 134.59,
+   "end_equity": 1172.2,
+   "ret_pct": 12.97
+  },
+  "2025-03": {
+   "trades": 68,
+   "profit_usdt": 272.26,
+   "end_equity": 1444.46,
+   "ret_pct": 23.23
+  },
+  "2025-04": {
+   "trades": 93,
+   "profit_usdt": 96.36,
+   "end_equity": 1540.82,
+   "ret_pct": 6.67
+  },
+  "2025-05": {
+   "trades": 101,
+   "profit_usdt": 16.96,
+   "end_equity": 1557.77,
+   "ret_pct": 1.1
+  },
+  "2025-06": {
+   "trades": 58,
+   "profit_usdt": 12.8,
+   "end_equity": 1570.57,
+   "ret_pct": 0.82
+  },
+  "2025-07": {
+   "trades": 71,
+   "profit_usdt": 214.88,
+   "end_equity": 1785.45,
+   "ret_pct": 13.68
+  },
+  "2025-08": {
+   "trades": 81,
+   "profit_usdt": 138.2,
+   "end_equity": 1923.65,
+   "ret_pct": 7.74
+  },
+  "2025-09": {
+   "trades": 35,
+   "profit_usdt": 16.55,
+   "end_equity": 1940.2,
+   "ret_pct": 0.86
+  },
+  "2025-10": {
+   "trades": 90,
+   "profit_usdt": -213.77,
+   "end_equity": 1726.43,
+   "ret_pct": -11.02
+  },
+  "2025-11": {
+   "trades": 119,
+   "profit_usdt": 362.82,
+   "end_equity": 2089.25,
+   "ret_pct": 21.02
+  },
+  "2025-12": {
+   "trades": 76,
+   "profit_usdt": 51.08,
+   "end_equity": 2140.34,
+   "ret_pct": 2.45
+  },
+  "2026-01": {
+   "trades": 74,
+   "profit_usdt": 83.69,
+   "end_equity": 2224.03,
+   "ret_pct": 3.91
+  },
+  "2026-02": {
+   "trades": 131,
+   "profit_usdt": 137.11,
+   "end_equity": 2361.14,
+   "ret_pct": 6.16
+  },
+  "2026-03": {
+   "trades": 71,
+   "profit_usdt": -124.26,
+   "end_equity": 2236.88,
+   "ret_pct": -5.26
+  },
+  "2026-04": {
+   "trades": 169,
+   "profit_usdt": 65.66,
+   "end_equity": 2302.54,
+   "ret_pct": 2.94
+  },
+  "2026-05": {
+   "trades": 114,
+   "profit_usdt": 1.32,
+   "end_equity": 2303.86,
+   "ret_pct": 0.06
+  },
+  "2026-06": {
+   "trades": 207,
+   "profit_usdt": 18.1,
+   "end_equity": 2321.97,
+   "ret_pct": 0.79
+  },
+  "2026-07": {
+   "trades": 130,
+   "profit_usdt": 47.84,
+   "end_equity": 2369.81,
+   "ret_pct": 2.06
+  },
+  "2026-08": {
+   "trades": 126,
+   "profit_usdt": 161.56,
+   "end_equity": 2531.37,
+   "ret_pct": 6.82
+  },
+  "2026-09": {
+   "trades": 118,
+   "profit_usdt": 305.23,
+   "end_equity": 2836.6,
+   "ret_pct": 12.06
+  },
+  "2026-10": {
+   "trades": 105,
+   "profit_usdt": -6.32,
+   "end_equity": 2830.27,
+   "ret_pct": -0.22
+  },
+  "2026-11": {
+   "trades": 131,
+   "profit_usdt": 147.92,
+   "end_equity": 2978.19,
+   "ret_pct": 5.23
+  }
+ },
+ "exit_reasons": {
+  "cci_loss_sell": {
+   "n": 9,
+   "sum_usdt": -93.61,
+   "avg_pct": -4.45
+  },
+  "fastk_profit_cover": {
+   "n": 324,
+   "sum_usdt": 223.14,
+   "avg_pct": 0.34
+  },
+  "fastk_profit_sell": {
+   "n": 103,
+   "sum_usdt": 422.79,
+   "avg_pct": 1.74
+  },
+  "force_exit": {
+   "n": 8,
+   "sum_usdt": -97.02,
+   "avg_pct": -4.55
+  },
+  "loss_half_recovery": {
+   "n": 299,
+   "sum_usdt": -1360.31,
+   "avg_pct": -1.95
+  },
+  "ma120_profit_protect": {
+   "n": 37,
+   "sum_usdt": -15.14,
+   "avg_pct": -0.21
+  },
+  "ma120_sell": {
+   "n": 12,
+   "sum_usdt": -279.78,
+   "avg_pct": -10.79
+  },
+  "ma120_sell_fast": {
+   "n": 15,
+   "sum_usdt": -520.12,
+   "avg_pct": -13.47
+  },
+  "stop_loss": {
+   "n": 10,
+   "sum_usdt": -498.92,
+   "avg_pct": -25.07
+  },
+  "trailing_stop_loss": {
+   "n": 855,
+   "sum_usdt": 3296.9,
+   "avg_pct": 1.39
+  },
+  "v5_extension_timeout": {
+   "n": 121,
+   "sum_usdt": 407.28,
+   "avg_pct": 1.77
+  },
+  "v5_profit_floor": {
+   "n": 504,
+   "sum_usdt": 466.54,
+   "avg_pct": 0.37
+  },
+  "v5_trend_end": {
+   "n": 5,
+   "sum_usdt": 26.45,
+   "avg_pct": 1.39
+  }
+ }
+}

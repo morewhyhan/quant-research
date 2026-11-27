@@ -1,0 +1,23 @@
+
+import sqlite3, glob, os, pandas as pd
+for db in sorted(glob.glob("/tmp/dbs/*.sqlite")):
+    try:
+        con=sqlite3.connect(db)
+        t=pd.read_sql("select pair,close_date,close_profit,close_profit_abs,exit_reason,stake_amount,is_short,is_open from trades order by close_date",con)
+        con.close()
+    except Exception as e:
+        print(db, "ERR", e); continue
+    t["close_profit_abs"]=pd.to_numeric(t.close_profit_abs,errors="coerce")
+    t["close_date"]=pd.to_datetime(t.close_date,utc=True,format="mixed")
+    c=t.close_profit_abs.fillna(0)
+    cum=c.cumsum()
+    i=cum.idxmax()
+    print("="*70)
+    print(os.path.basename(db))
+    print("  笔数 %d  未平 %d  区间 %s ~ %s"%(len(t),(t.is_open==1).sum(),t.close_date.min().strftime("%Y-%m-%d"),t.close_date.max().strftime("%Y-%m-%d")))
+    print("  累计盈亏 当前 %+.2f   最高 %+.2f @ %s (第 %d 笔)   最低 %+.2f"%(cum.iloc[-1],cum.max(),t.loc[i,"close_date"].strftime("%Y-%m-%d %H:%M"),t.index.get_loc(i)+1,cum.min()))
+    print("  从最高点回吐 %+.2f"%(cum.iloc[-1]-cum.max()))
+    print("  亏损单合计 %.2f  盈利单合计 %.2f  单笔均值 %+.2f%%"%(c[c<0].sum(),c[c>0].sum(),t.close_profit.mean()*100))
+    # 月度累计
+    m=c.groupby(t.close_date.dt.strftime("%Y-%m")).sum()
+    print("  月度: "+"  ".join("%s %+.0f"%(k,v) for k,v in m.items()))

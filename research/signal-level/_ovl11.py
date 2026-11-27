@@ -1,0 +1,15 @@
+
+import sqlite3,pandas as pd,numpy as np
+t=pd.read_sql("select * from trades where is_open=0",sqlite3.connect("/tmp/v3.sqlite"))
+tr=t[t.exit_reason=="trailing_stop_loss"].copy()
+print("cols with rate:",[c for c in t.columns if "rate" in c])
+tr["mfe"]=np.where(tr.is_short==1,(tr.open_rate-tr.min_rate)/tr.open_rate*100,(tr.max_rate-tr.open_rate)/tr.open_rate*100)
+print(tr.mfe.describe().round(3).to_string())
+print()
+print("MFE buckets vs exit profit:")
+b=pd.cut(tr.mfe,[-99,0.5,1,2,3,5,99])
+print(tr.groupby(b,observed=True).agg(n=("r","size"),exit_pct=("r","mean"),exit_abs=("r",'count')).round(3).to_string())
+print()
+print("exit pct distribution:"); print(tr.r.describe().round(3).to_string())
+print()
+print("sample 15:"); print(tr[["pair","open_date","leverage","stake_amount","mfe","r"]].head(15).to_string())

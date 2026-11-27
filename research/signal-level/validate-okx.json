@@ -1,0 +1,55 @@
+{
+ "trading_mode": "futures",
+ "margin_mode": "isolated",
+ "max_open_trades": 1,
+ "stake_currency": "USDT",
+ "stake_amount": "unlimited",
+ "tradable_balance_ratio": 1,
+ "fiat_display_currency": "USD",
+ "dry_run": true,
+ "strategy": "E0V1E64_V26_F40_FINAL",
+ "cancel_open_orders_on_exit": false,
+ "dry_run_wallet": 1000,
+ "unfilledtimeout": {
+  "entry": 10,
+  "exit": 10,
+  "exit_timeout_count": 0,
+  "unit": "minutes"
+ },
+ "entry_pricing": {
+  "price_side": "other",
+  "use_order_book": true,
+  "order_book_top": 1,
+  "price_last_balance": 0.0
+ },
+ "exit_pricing": {
+  "price_side": "other",
+  "use_order_book": true,
+  "order_book_top": 1
+ },
+ "exchange": {
+  "name": "okx",
+  "sandbox": false,
+  "ccxt_config": {
+   "timeout": 60000,
+   "aiohttp_proxy": "http://127.0.0.1:10810"
+  },
+  "ccxt_async_config": {
+   "timeout": 60000,
+   "aiohttp_proxy": "http://127.0.0.1:10810"
+  },
+  "pair_whitelist": [
+   "ADA/USDT:USDT"
+  ],
+  "pair_blacklist": []
+ },
+ "pairlists": [
+  {
+   "method": "StaticPairList"
+  }
+ ],
+ "initial_state": "running",
+ "bot_name": "E0V1E_v3_live",
+ "dataformat_ohlcv": "feather",
+ "user_data_dir": "/mnt/c/Users/why/Desktop/ft_userdata"
+}

@@ -1,0 +1,2 @@
+#!/bin/bash
+ssh -o StrictHostKeyChecking=no root@162.211.183.120 "docker exec freqtrade sh -c 'sqlite3 -header -csv /tmp/a.sqlite "select pair,is_short,exit_reason,close_profit,close_profit_abs,stake_amount,open_date,close_date from trades where is_open=0"'" > /tmp/live_trades.csv; wc -l /tmp/live_trades.csv

@@ -1,0 +1,2 @@
+#!/bin/bash
+ssh -o StrictHostKeyChecking=no root@162.211.183.120 "grep -oE 'WARNING - [^:]{0,60}' /root/ft_userdata/user_data/logs/freqtrade_f40scaled_live.log | sort | uniq -c | sort -rn | head -8; echo ---; grep 'ERROR' /root/ft_userdata/user_data/logs/freqtrade_f40scaled_live.log | tail -4"

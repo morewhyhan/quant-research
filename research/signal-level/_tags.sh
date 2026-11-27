@@ -1,0 +1,2 @@
+#!/bin/bash
+ssh -o StrictHostKeyChecking=no root@162.211.183.120 'docker exec freqtrade sqlite3 /tmp/a.sqlite "select enter_tag, is_short, count(*), round(avg(close_profit)*100,3) from trades group by 1,2 order by 3 desc;"'

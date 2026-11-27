@@ -1,0 +1,13 @@
+import sqlite3, pandas as pd
+pd.set_option("display.width",200)
+c=sqlite3.connect("file:/tmp/trades_f40scaled_live.sqlite?mode=ro",uri=True)
+t=pd.read_sql("select pair,open_date,close_date,is_short,stake_amount,close_profit,close_profit_abs,exit_reason from trades where close_date is not null order by close_date desc limit 22",c)
+t["open_date"]=pd.to_datetime(t.open_date,utc=True).dt.strftime("%m-%d %H:%M")
+t["close_date"]=pd.to_datetime(t.close_date,utc=True).dt.strftime("%m-%d %H:%M")
+print(t.to_string(index=False))
+print()
+o=pd.read_sql("select pair,open_date,is_short,stake_amount,open_rate,amount from trades where is_open=1",c)
+print("持仓", len(o)); print(o.to_string(index=False))
+print()
+e=pd.read_sql("select exit_reason,count(*) n,round(sum(close_profit_abs),2) pnl,round(avg(close_profit)*100,2) avgpct from trades where close_date is not null group by exit_reason order by pnl",c)
+print(e.to_string(index=False))

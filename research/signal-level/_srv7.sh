@@ -1,0 +1,1 @@
+mkdir -p /root/ft_userdata/user_data/_v3pull && cp /root/ft_userdata/my-strategies/E0V1E_v3/E0V1E_v3.py /root/ft_userdata/my-strategies/E0V1E_v3/E0V1E_v3.json /root/ft_userdata/user_data/_v3pull/ && ls -la /root/ft_userdata/user_data/_v3pull/

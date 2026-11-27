@@ -1,0 +1,15 @@
+import pandas as pd, numpy as np, glob
+a=pd.read_csv("/tmp/arb/fund/BTCUSDT-api.csv")
+a["t"]=pd.to_datetime(a.fundingTime,unit="ms",utc=True); a["r"]=a.fundingRate.astype(float)
+print("API rows",len(a),"mean %.6f%%"%(a.r.mean()*100),"ann %.1f%%"%(a.r.mean()*3*365*100))
+print(a.groupby(a.t.dt.to_period("M")).r.agg(["count","mean"]).assign(ann=lambda d:d["mean"]*3*365*100).round(2).head(12).to_string())
+fs=sorted(glob.glob("/tmp/arb/fund/BTCUSDT-fundingRate-2025-*.csv"))
+d=pd.concat([pd.read_csv(f) for f in fs]); d["t"]=pd.to_datetime(d.calc_time,unit="ms",utc=True); d["r"]=d.last_funding_rate.astype(float)
+print()
+print("ARCHIVE rows",len(d),"mean %.6f%%"%(d.r.mean()*100),"ann %.1f%%"%(d.r.mean()*3*365*100))
+print(d.groupby(d.t.dt.to_period("M")).r.agg(["count","mean"]).assign(ann=lambda x:x["mean"]*3*365*100).round(2).to_string())
+# 同日对比
+m=a.merge(d,on="t",how="inner",suffixes=("_api","_arc"))
+print()
+print("重叠",len(m),"笔; 平均差 %.6f%%; 相关 %.4f" % ((m.r_api-m.r_arc).mean()*100, m.r_api.corr(m.r_arc)))
+print(m[["t","r_api","r_arc"]].head(6).to_string())

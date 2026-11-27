@@ -87,3 +87,32 @@ stake = min(1000, max_stake)
 - `vol_scale` 的实际匹配：2.40 作用于 **1.2–1.6%** 档（此前文档误标为 1.6–2.0，已更正）；
 - 四个冻结版本参数齐全（`check_params.py` 通过）；
 - 回测命令与数据目录见实验记录，不写在这里。
+
+## 最终定版（2026-11-27）：固定 200 USDT
+
+| 项 | 值 |
+| --- | --- |
+| 类名 | `E0V1E64_V26_FIXED200` |
+| 文件 | `E0V1E64_V26_FIXED200.py` + 同名 `.json` |
+| 继承链 | `FIXED200` → `FixedStakeGuardMixin` → `CryptoOnlyMixin` → `StakeCapMixin` → `F40_FINAL` → `RangePositionStakeMixin` → `F40_CD6_V25B` → … |
+| `stake_fraction` | `0.0` |
+| `stake_floor` | `200.0`（起始 1,000 的 20%） |
+| `stake_cap_ratio` | `0.60`（唯一兜底：权益 × 60%） |
+| `stake_guard_multiple` | `0.0`（硬停关闭，避免死锁） |
+
+```text
+基础仓位 = max(200, 权益 × 0) = 200
+实际仓位 = 基础仓位 × 波动系数 × 区间系数，再与「权益 × 60%」及可用余额取小
+```
+
+要点：
+
+- 仓位绝对值永不随权益变化，每单用账户里的钱补足 200，因此涨跌对称、无几何拖累；
+- 波动系数、区间系数、恢复出场（`recovery_divisor=3.0`）、冷却 6 根 K 线全部沿用 `F40_FINAL`；
+- 币池按月滚动：每月末按上一自然月的 `volume × close` 排序取前 200，只保留当月有数据的币（详见 [research/fixed-stake-20/report.md](../../../research/fixed-stake-20/report.md)）；
+- 60% 上限只在权益跌破约 333 USDT 时接管，两年回测中从未触发（最低权益 965）。
+
+回测（2025-01 至 2026-11，2,302 笔）：**1000 → 2,978（+197.8%），最大回撤 −14.7%**。完整记录见 [report.md](../../../research/fixed-stake-20/report.md)。
+
+> 服务器当前仍运行 `E0V1E64_V26_F40SCALED_LIVE`，未切换。切换时固定额 = 账户起始资金 × 20%（288 的账户是 57.7 USDT）。
+

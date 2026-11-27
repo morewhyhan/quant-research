@@ -10,6 +10,13 @@
 | 真突破与慢性大亏能否提前识别 | 结项 | [report.md](breakout-false-filter/report.md) |
 | 固定仓位基准：固定＋恢复 vs 固定＋无恢复 | 研究中 | [report.md](fixed-stake-baseline/report.md) |
 | **提高收益的结构性杠杆：N／f／μ／σ 四类假设** | 研究中 | [report.md](profit-levers/report.md) |
-| live-v26-dynamic-2026 | [报告](live-v26-dynamic-2026/report.md) | — |
+| 跨交易所差异与回测可靠性 | 结项 | [report.md](cross-exchange-variance/report.md) |
+| **V26 到底有没有边缘（信号级回测，OKX-only，全池）** | 结项（边缘存在但很薄） | [report.md](signal-level/report.md) |
+| **坏信号能不能提前筛掉（入场分层 / 盘中止盈 / 尾部预测）** | 结项（组合层三条路都不成立） | [report.md](entry-filter/report.md) |
+| 实盘 vs 回测（2026-10 动态版） | 记录 | [report.md](live-v26-dynamic-2026/report.md) |
+| 期现套利（现货多 + 永续空）实际 PF 与收益率 | 结项 | [report.md](arbitrage-carry/report.md) |
+| **无地板 20% vs 40% 仓位（2026 对照 + 币池隔离）** | 结项（已被下一行取代） | [report.md](frac-2026/report.md) |
+| **稳态仓位定 12% + 币池实时取成交量** | 结项（f=12%，无地板） | [report.md](steady-sizing/report.md) |
+| **最终定版：固定 200 USDT + 每月滚动币池** | 结项（定版，2025–2026 两年 +197.8%） | [report.md](fixed-stake-20/report.md) |
 
 新建研究用 [TEMPLATE.md](TEMPLATE.md)，有实际实验时填 [EXPERIMENT_TEMPLATE.md](EXPERIMENT_TEMPLATE.md)，命令见[使用说明](../仓库使用说明.md)。
