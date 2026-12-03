@@ -9,6 +9,10 @@ __pycache__/
 *.sqlite*
 *.db
 
+# GitHub graph crawl cache (large, regenerable with crawl.py)
+/research/github-quant-graph/data/
+/research/github-quant-graph/readmes/
+
 # Accounts, raw data, historical archives and large results
 /data/private/
 *.local.json
