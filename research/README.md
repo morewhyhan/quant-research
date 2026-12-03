@@ -19,5 +19,6 @@
 | **稳态仓位定 12% + 币池实时取成交量** | 结项（f=12%，无地板） | [report.md](steady-sizing/report.md) |
 | **最终定版：固定 200 USDT + 每月滚动币池** | 结项（定版，2025–2026 两年 +197.8%） | [report.md](fixed-stake-20/report.md) |
 | 定版的服务器部署（照做即可） | 手册 | [deploy.md](fixed-stake-20/deploy.md) |
+| 币安 2025：同一套定版、每月滚动前 200 | 结项（+54.8%，回撤 −51.3%，明显劣于 OKX） | [report.md](binance-monthly-2025/report.md) |
 
 新建研究用 [TEMPLATE.md](TEMPLATE.md)，有实际实验时填 [EXPERIMENT_TEMPLATE.md](EXPERIMENT_TEMPLATE.md)，命令见[使用说明](../仓库使用说明.md)。
