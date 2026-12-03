@@ -23,5 +23,6 @@
 | **逐币 K 线比较：两边差在哪（14 币抽样 + 反事实）** | 结项（差异全在名单，不在数据） | [report.md](cross-exchange-kline/report.md) |
 | **什么样的币能赚钱（13 个事前特征 + 逐笔分桶 + 名单宽度）** | 结项（挑不出来：差异不持久、被噪声吃掉） | [report.md](coin-quality/report.md) |
 | **币安全历史 2020–2026（每月滚动前 200、固定 200）** | 结项（+307%，但收益全在 2020–2021） | [report.md](binance-full-history/report.md) |
+| **通用性：换哪一批 200 个币都能赚（按成交额切批的币安测试）** | 计划（口径已定，回测未跑） | [report.md](universality/report.md) |
 
 新建研究用 [TEMPLATE.md](TEMPLATE.md)，有实际实验时填 [EXPERIMENT_TEMPLATE.md](EXPERIMENT_TEMPLATE.md)，命令见[使用说明](../仓库使用说明.md)。
