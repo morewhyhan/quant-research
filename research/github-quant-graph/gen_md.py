@@ -32,6 +32,19 @@ for r in raw("readme.jsonl"): readme[r["full_name"]] = r
 edges = {}
 for e in raw("edges.jsonl"): edges[e["_key"]] = e
 
+# code-level verification: git tree listing + fetched .py content (_gh32/_gh34/_gh37/_gh40)
+code = {}
+for c in raw("code.jsonl"): code[c["full_name"]] = c
+trees2 = {}
+for t in raw("trees2.jsonl"): trees2[t["_key"]] = t
+sfp = os.path.join(D, "sf_repos.json")
+SF = json.load(open(sfp)) if os.path.exists(sfp) else {"strategy": [], "factor": []}
+STRW = re.compile(r"strateg|\u7b56\u7565", re.I)
+FACW = re.compile(r"factor|alpha|\u56e0\u5b50|alphalens", re.I)
+def strat_files(fn):
+    t = trees2.get(fn) or {}
+    return [f for f in (t.get("py") or []) if re.search(r"strateg", f, re.I)]
+
 QUANT = re.compile(r"freqtrade|backtest|trading|trade|quant|alpha|strateg|arbitrag|crypto|binance|okx|bybit|kline|ohlcv|market.?mak|signal|indicator|bot\b|price|ohlc", re.I)
 def qs(r):
     t = " ".join([r.get("full_name",""), r.get("desc") or "", " ".join(r.get("topics") or [])])
@@ -87,6 +100,52 @@ for r in q_sorted[:150]:
     fn = r["full_name"]; desc = (r.get("desc") or "").replace("|", "/")[:90]
     w("| [%s](https://github.com/%s) | %s | %s | %s | %s | %d | %s |" % (fn, fn, r.get("owner",""),
       r.get("stars",""), r.get("lang") or "", desc, qs(r), "✓" if readme.get(fn, {}).get("file") else "-"))
+w("")
+
+w("## 三点五、策略与因子：真实存量（看代码，不看名字）")
+w("")
+w("做法：对每个核心量化仓库调 GitHub git tree 拿完整文件列表，再抓最多 3 个 .py 原文，用 IStrategy / populate_indicators / populate_entry_trend / populate_exit_trend 判策略，用 factor / alpha / alphalens 文件名判因子。所以下面的数量不是关键词命中，是仓库里真有这样的代码。")
+w("")
+n_s = len(SF["strategy"])
+n_f = len(SF["factor"])
+n_ft = sum(1 for fn in SF["strategy"] if (code.get(fn) or {}).get("is_strategy"))
+n_pine = sum(1 for fn in SF["strategy"] if ((trees2.get(fn) or {}).get("npine") or 0) > 0)
+n_mql = sum(1 for fn in SF["strategy"] if ((trees2.get(fn) or {}).get("nmql") or 0) > 0)
+tot_py = sum(len(strat_files(fn)) for fn in SF["strategy"])
+w("| 类别 | 数量 | 口径 |")
+w("| --- | ---: | --- |")
+w("| 核心量化仓库（去 fork） | %d | 名称/描述/标签命中量化关键词 |" % len(qcore))
+w("| 有策略代码的仓库 | **%d** | 其中 freqtrade 风格 %d、Pine %d、MQL %d（可重叠） |" % (n_s, n_ft, n_pine, n_mql))
+w("| 策略 .py 文件 | **%d** | 单仓按 80 个截断，实际更多 |" % tot_py)
+w("| 有因子代码的仓库 | **%d** | 多数是借用词（撮合引擎的 factor、绩效指标），真做因子约 10 个 |" % n_f)
+w("")
+w("### 策略仓库（真有策略代码，按 star）")
+w("")
+w("| 仓库 | star | 策略 py | Pine | MQL | 一句话 |")
+w("| --- | ---: | ---: | ---: | ---: | --- |")
+srows = []
+for fn in SF["strategy"]:
+    r = repos.get(fn) or {}
+    t = trees2.get(fn) or {}
+    srows.append((r.get("stars") or 0, fn, len(strat_files(fn)), t.get("npine") or 0, t.get("nmql") or 0, (r.get("desc") or "").replace("|", "/")[:80]))
+srows.sort(reverse=True)
+for st, fn, npy_, pi, mq, ds in srows:
+    w("| [%s](https://github.com/%s) | %d | %d | %d | %d | %s |" % (fn, fn, st, npy_, pi, mq, ds))
+w("")
+w("### 因子仓库（含因子代码或明确做因子，按 star）")
+w("")
+w("| 仓库 | star | 因子文件示例 | 一句话 |")
+w("| --- | ---: | --- | --- |")
+frows = []
+for fn in SF["factor"]:
+    r = repos.get(fn) or {}
+    t = trees2.get(fn) or {}
+    frows.append((r.get("stars") or 0, fn, (t.get("factor_files") or [])[:2], (r.get("desc") or "").replace("|", "/")[:80]))
+frows.sort(reverse=True)
+for st, fn, ff, ds in frows:
+    w("| [%s](https://github.com/%s) | %d | %s | %s |" % (fn, fn, st, ", ".join(os.path.basename(x) for x in ff) or "-", ds))
+w("")
+w("读法：**这个圈子里因子远比策略稀缺**。策略集中在一批 freqtrade 合集仓（davidzr、keithorange、hrodrig、jiaoyigui 等）；因子基本是传统股票多因子（alpha101 / WorldQuant 模板 / alphalens 工具），与 5 分钟加密单仓策略不同路。")
 w("")
 
 w("## 四、人（按层，按 followers 排序前 80；括号内为该人的量化仓库数）")

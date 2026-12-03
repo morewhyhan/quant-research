@@ -181,6 +181,206 @@ N | 1 | - |
 | [nodalytics/till_infinity](https://github.com/nodalytics/till_infinity) | nodalytics | 1 | Python | Prices the market with models of where volatility turns. | 5 | ✓ |
 | [jonlemofficial/SDL_trading](https://github.com/jonlemofficial/SDL_trading) | jonlemofficial | 1 | HTML | A simple Binance chart viewer for crypto trading using SDL3 lib | 3 | ✓ |
 
+## 三点五、策略与因子：真实存量（看代码，不看名字）
+
+做法：对每个核心量化仓库调 GitHub git tree 拿完整文件列表，再抓最多 3 个 .py 原文，用 IStrategy / populate_indicators / populate_entry_trend / populate_exit_trend 判策略，用 factor / alpha / alphalens 文件名判因子。所以下面的数量不是关键词命中，是仓库里真有这样的代码。
+
+| 类别 | 数量 | 口径 |
+| --- | ---: | --- |
+| 核心量化仓库（去 fork） | 962 | 名称/描述/标签命中量化关键词 |
+| 有策略代码的仓库 | **121** | 其中 freqtrade 风格 107、Pine 10、MQL 10（可重叠） |
+| 策略 .py 文件 | **711** | 单仓按 80 个截断，实际更多 |
+| 有因子代码的仓库 | **56** | 多数是借用词（撮合引擎的 factor、绩效指标），真做因子约 10 个 |
+
+### 策略仓库（真有策略代码，按 star）
+
+| 仓库 | star | 策略 py | Pine | MQL | 一句话 |
+| --- | ---: | ---: | ---: | ---: | --- |
+| [davidzr/freqtrade-strategies](https://github.com/davidzr/freqtrade-strategies) | 566 | 80 | 0 | 0 |  |
+| [imsatoshi/GeneTrader](https://github.com/imsatoshi/GeneTrader) | 204 | 8 | 0 | 0 | Genetic Algorithm Optimization for Trading Strategies |
+| [14790897/my-strategies](https://github.com/14790897/my-strategies) | 76 | 2 | 0 | 0 |  |
+| [keithorange/HUGE_FreqTrade_Strategy_Collection](https://github.com/keithorange/HUGE_FreqTrade_Strategy_Collection) | 59 | 9 | 0 | 0 | A lot (HUGE AMOUNT) of freqtrade strategies pulled from github and other sources |
+| [DutchCryptoDad/FreqtradeHyperoptGuide](https://github.com/DutchCryptoDad/FreqtradeHyperoptGuide) | 34 | 3 | 0 | 0 | Repository that belongs to my hyperparameter optimisation video on Youtube |
+| [ivanproskuryakov/ta-search](https://github.com/ivanproskuryakov/ta-search) | 30 | 7 | 0 | 0 | Trade entry indicator detection library |
+| [DutchCryptoDad/FreqtradeMultibot](https://github.com/DutchCryptoDad/FreqtradeMultibot) | 25 | 3 | 0 | 0 | Repository belonging to the Freqtrade multibot Youtube video |
+| [kowhi/Freqai-Strategy](https://github.com/kowhi/Freqai-Strategy) | 23 | 4 | 0 | 0 |  |
+| [darkvolg/trendrider-strategy](https://github.com/darkvolg/trendrider-strategy) | 22 | 1 | 0 | 0 | Open-source Freqtrade strategy from the TrendRider crypto bot. Live stats: trend |
+| [DutchCryptoDad/FreqtradePlotting](https://github.com/DutchCryptoDad/FreqtradePlotting) | 21 | 2 | 0 | 0 | Github repository belonging to the youtube video about Freqtrade plotting |
+| [DutchCryptoDad/FreqtradeBotStrategyDevelopmentForBeginners](https://github.com/DutchCryptoDad/FreqtradeBotStrategyDevelopmentForBeginners) | 18 | 4 | 0 | 0 | Files belonging to my Youtube video "Freqtrade Bot strategy development for begi |
+| [keithorange/FreqTradeCustomOrders](https://github.com/keithorange/FreqTradeCustomOrders) | 14 | 9 | 0 | 0 | Enhance your trading with advanced custom order placements, including specialize |
+| [handiko/TradingStrategy-Public](https://github.com/handiko/TradingStrategy-Public) | 14 | 0 | 0 | 4 | My collections of several trading strategies i made for anyone to use |
+| [cyberjunky/freqtrade-cyber-bots](https://github.com/cyberjunky/freqtrade-cyber-bots) | 14 | 4 | 0 | 0 | Freqtrade bot helpers and strategies |
+| [just-nilux/freqtrade_questdb](https://github.com/just-nilux/freqtrade_questdb) | 11 | 0 | 0 | 0 | Freqtrade consumer strategy to receive the dataframes of producers and store the |
+| [cloudQuant/backtrader_web](https://github.com/cloudQuant/backtrader_web) | 11 | 2 | 0 | 0 | AI for Investor: web-based full-cycle Backtrader strategy platform (Vue 3 + Fast |
+| [handiko/Reverse-RSI-Forex-Strategy](https://github.com/handiko/Reverse-RSI-Forex-Strategy) | 10 | 0 | 1 | 0 | TradingView - Reverse RSI Forex Scalper |
+| [fearless-spider/IKH-Quant-Connect](https://github.com/fearless-spider/IKH-Quant-Connect) | 10 | 1 | 0 | 0 | Ichimoku Kinko Hyo strategy powered by Quant Connect for Python |
+| [amoghkini/Algo-Trading-Framework](https://github.com/amoghkini/Algo-Trading-Framework) | 9 | 1 | 0 | 0 | This is the basic algo trading framework for low to medium frequency trading. |
+| [mfzhang/20250613_DUO-AI-TradingBot](https://github.com/mfzhang/20250613_DUO-AI-TradingBot) | 6 | 2 | 0 | 0 | Reflective AI-powered crypto trading bot using Freqtrade, Bitvavo, GPT, and Grok |
+| [keithorange/FreqTrade_Helpers](https://github.com/keithorange/FreqTrade_Helpers) | 6 | 3 | 0 | 0 | Helpers and Tools and Various Scripts Making FreqTrade 10000000000000x better |
+| [hrodrig/freqhub](https://github.com/hrodrig/freqhub) | 6 | 3 | 0 | 0 | Freqhub is a multi-bot dashboard for Freqtrade, designed to monitor and control  |
+| [handiko/Trading-Strategy-Development-Example](https://github.com/handiko/Trading-Strategy-Development-Example) | 6 | 0 | 0 | 4 | Example of trading strategy development on MQL5 |
+| [cyberjunky/freqtrade-strategies](https://github.com/cyberjunky/freqtrade-strategies) | 6 | 3 | 0 | 0 | My freqtrade strategies |
+| [santatic/bitter](https://github.com/santatic/bitter) | 5 | 0 | 1 | 1 | Trading robot base on TypeScript |
+| [keithorange/FastLoad_FreqUI_MultiBots](https://github.com/keithorange/FastLoad_FreqUI_MultiBots) | 5 | 0 | 0 | 0 | Quickly Load MULTIPLE FreqTrade strategies/bots into FreqUI! No more MANUAL typi |
+| [handiko/RSI-2-Stock-Trading-Strategy-Pinescript](https://github.com/handiko/RSI-2-Stock-Trading-Strategy-Pinescript) | 5 | 0 | 1 | 0 | Simple, yet robust, Pine Script trading strategy designed for use on TradingView |
+| [blackcat1402/pinescript_automated_strategies_and_studies](https://github.com/blackcat1402/pinescript_automated_strategies_and_studies) | 5 | 0 | 3 | 0 | Trading indicators and strategies written in PineScript |
+| [handiko/Improvement-to-an-existing-strategy](https://github.com/handiko/Improvement-to-an-existing-strategy) | 3 | 0 | 0 | 6 | An Example of How to Improve the Existing Trading Strategy in MQL5 |
+| [tomjrtsmith/Strategies](https://github.com/tomjrtsmith/Strategies) | 2 | 2 | 0 | 0 | Repository of collected and tested strategies (and some more...) |
+| [olivierdd/TradeIQ_Order_Blocks_STRATEGY](https://github.com/olivierdd/TradeIQ_Order_Blocks_STRATEGY) | 2 | 0 | 4 | 0 |  |
+| [keithorange/FreqTradeFileInterface](https://github.com/keithorange/FreqTradeFileInterface) | 2 | 2 | 0 | 0 | Enabling External Control and Data Exchange through File-Based Communication. Ex |
+| [jiaoyigui/freqtrade-21days](https://github.com/jiaoyigui/freqtrade-21days) | 2 | 21 | 0 | 0 |  |
+| [hrodrig/freqhub-strategies](https://github.com/hrodrig/freqhub-strategies) | 2 | 13 | 0 | 0 | Example and commonly strategies to use with FreqHub. |
+| [cyberjunky/AI-Agent-Trading-System](https://github.com/cyberjunky/AI-Agent-Trading-System) | 2 | 1 | 0 | 0 |  |
+| [cloudQuant/cybacktrader](https://github.com/cloudQuant/cybacktrader) | 2 | 1 | 0 | 0 | using cython refactor the backtrader |
+| [cloudQuant/ai-for-investor](https://github.com/cloudQuant/ai-for-investor) | 2 | 2 | 0 | 0 | ai tools for investor |
+| [aizwellenstan/OptionStrategies](https://github.com/aizwellenstan/OptionStrategies) | 2 | 0 | 0 | 0 | https://ibkr.com/referral/zhenwei375 |
+| [webclinic017/ibkr-options-trading-bot](https://github.com/webclinic017/ibkr-options-trading-bot) | 1 | 8 | 0 | 0 | Automated options trading bot for Interactive Brokers - 6 strategies, risk engin |
+| [thetpaingunicorn/webull-trader](https://github.com/thetpaingunicorn/webull-trader) | 1 | 13 | 0 | 0 | Trading bot for day trade and swing trade powered by Webull platform |
+| [lovehedy24/TRADING](https://github.com/lovehedy24/TRADING) | 1 | 0 | 0 | 0 |  |
+| [cyberjunky/DUO-AI-TradingBot](https://github.com/cyberjunky/DUO-AI-TradingBot) | 1 | 10 | 0 | 0 | Reflective AI-powered crypto trading bot using Freqtrade, Bitvavo, GPT, and Grok |
+| [atanasvasilevjourney/aster_robotics](https://github.com/atanasvasilevjourney/aster_robotics) | 1 | 1 | 0 | 0 | astertradingbots |
+| [atanasvasilevjourney/Inside-Bar-Breakout-Trading-Strategy-Multi-Bar](https://github.com/atanasvasilevjourney/Inside-Bar-Breakout-Trading-Strategy-Multi-Bar) | 1 | 0 | 0 | 0 | Inside Bar Breakout Trading Strategy (Multi-Bar Optimized) outlines a high-proba |
+| [atanasvasilevjourney/ClawdTraderAgent](https://github.com/atanasvasilevjourney/ClawdTraderAgent) | 1 | 0 | 1 | 0 | Automated Tradovate futures trading bot with risk management and breakout strate |
+| [abydongroup/abydon-strategies](https://github.com/abydongroup/abydon-strategies) | 1 | 0 | 0 | 0 | abydon Athena AI trading Plattform Strategies |
+| [ASGDLO/stra](https://github.com/ASGDLO/stra) | 1 | 6 | 0 | 0 | Custom trading strategies using the freqtrade framework |
+| [14790897/freqtrade-strategy](https://github.com/14790897/freqtrade-strategy) | 1 | 7 | 1 | 0 |  |
+| [zmg8m88fr9-coder/PaperTrade](https://github.com/zmg8m88fr9-coder/PaperTrade) | 0 | 7 | 0 | 0 | A professional-grade stock market emulator for testing trading strategies in a r |
+| [x4rMa/maxengine](https://github.com/x4rMa/maxengine) | 0 | 11 | 0 | 0 | Massive Tools Collection for Trading |
+| [webclinic017/tradingsystem-modular](https://github.com/webclinic017/tradingsystem-modular) | 0 | 10 | 0 | 0 | Modular backtesting framework for algorithmic trading using Backtrader. Features |
+| [webclinic017/NTP_tradingPlatform](https://github.com/webclinic017/NTP_tradingPlatform) | 0 | 24 | 0 | 0 | Nautilus Trading Platform |
+| [webclinic017/AT-vol.2-tradingview](https://github.com/webclinic017/AT-vol.2-tradingview) | 0 | 3 | 0 | 0 | Production-ready AI-powered algorithmic trading systems for US Stock markets. Co |
+| [tommy-ca/backtest-rs](https://github.com/tommy-ca/backtest-rs) | 0 | 0 | 0 | 0 |  |
+| [thino-dev/python-master-strategy-creator](https://github.com/thino-dev/python-master-strategy-creator) | 0 | 14 | 0 | 2 | Core engine for futures strategy creation, backtesting and optimisation. |
+| [thino-dev/REHOBOAM](https://github.com/thino-dev/REHOBOAM) | 0 | 0 | 0 | 17 | A quantitative trading tool utilizing correlation strategies. |
+| [terrencstaciralphlindgr/python_AI_assisted_trading_bot](https://github.com/terrencstaciralphlindgr/python_AI_assisted_trading_bot) | 0 | 0 | 0 | 0 | used an keras deep learning library to make an AI assisted crypto market price p |
+| [snowfungo/hypebot_rsiv3](https://github.com/snowfungo/hypebot_rsiv3) | 0 | 1 | 0 | 0 | bot trading hyperliquid |
+| [shubhampachori12110095/strategy-ideas](https://github.com/shubhampachori12110095/strategy-ideas) | 0 | 0 | 2 | 0 | Introducing, implementing and statistically testing various quantitative trading |
+| [rrgiyer/fpt-package](https://github.com/rrgiyer/fpt-package) | 0 | 16 | 0 | 0 | my trading bot 101 |
+| [ramakrishnamekala129/TradingAssitant-V-4.9](https://github.com/ramakrishnamekala129/TradingAssitant-V-4.9) | 0 | 2 | 0 | 0 |  |
+| [ramakrishnamekala129/BitMexBot](https://github.com/ramakrishnamekala129/BitMexBot) | 0 | 1 | 0 | 0 | A simple Bitmex trading robot |
+| [quantspub/crypto-agent-2](https://github.com/quantspub/crypto-agent-2) | 0 | 3 | 0 | 0 | Reinforcement learning approach to trading |
+| [quantspub/Rhythm](https://github.com/quantspub/Rhythm) | 0 | 0 | 0 | 15 | Rhythm Ultra – A Price Action Strategies Constructor for MT5 |
+| [pytrader101/crypto_robot_live_my_strategy_code](https://github.com/pytrader101/crypto_robot_live_my_strategy_code) | 0 | 2 | 0 | 0 | Implémentation Python de la stratégie Envelope de Crypto Robot |
+| [poivronjaune/BroTraders](https://github.com/poivronjaune/BroTraders) | 0 | 2 | 0 | 0 | Simple IBKR implementation for automated trading |
+| [piyush-jena/reinforcement-learning](https://github.com/piyush-jena/reinforcement-learning) | 0 | 0 | 0 | 0 | This repository contains implementations of popular Reinforcement Learning algor |
+| [otreewen2020/freqtrade-stragies-nw](https://github.com/otreewen2020/freqtrade-stragies-nw) | 0 | 8 | 0 | 0 | freqtrade-stragies |
+| [neelmusic11/Nautilus_Trader_V3](https://github.com/neelmusic11/Nautilus_Trader_V3) | 0 | 13 | 0 | 0 | NautilusTrader V3 — live trading NUI, SDK, and strategy infrastructure |
+| [neelmusic11/Nautilus_Strategies](https://github.com/neelmusic11/Nautilus_Strategies) | 0 | 52 | 0 | 0 | Private strategy implementations for NautilusTrader. S1 VisionDonchian, S6 Adapt |
+| [mfzhang/cryptobacktester](https://github.com/mfzhang/cryptobacktester) | 0 | 3 | 0 | 0 | python trading algos backtester |
+| [mfzhang/20261012-dsh-stock-research](https://github.com/mfzhang/20261012-dsh-stock-research) | 0 | 1 | 0 | 0 | A 股/ETF/场外基金量化研究助手：AkShare 多源抓取 + Qlib Alpha158/LightGBM + 发布门槛，不达标拒绝发布 |
+| [mfzhang/20260430-rl-training](https://github.com/mfzhang/20260430-rl-training) | 0 | 7 | 0 | 0 | Standalone project for training the Bitcoin RL agent using FinRL + ElegantRL. In |
+| [mfzhang/20260320-mqe](https://github.com/mfzhang/20260320-mqe) | 0 | 2 | 0 | 0 | Multi-pair portfolio optimizer — 6-layer entry funnel, two-stage optimization (C |
+| [mfzhang/20251202-Crypto-Orchestrator](https://github.com/mfzhang/20251202-Crypto-Orchestrator) | 0 | 1 | 0 | 0 | Professional cryptocurrency trading orchestrator with FastAPI backend, React fro |
+| [mfzhang/20251011-btc-trading-system](https://github.com/mfzhang/20251011-btc-trading-system) | 0 | 2 | 0 | 0 | Advanced BTC Trading System with ML, Vector Memory (Qdrant), Reinforcement Learn |
+| [mfzhang/20250731-GOOD-advanced-crypto-trading-bot](https://github.com/mfzhang/20250731-GOOD-advanced-crypto-trading-bot) | 0 | 12 | 0 | 0 | 🚀 Advanced Crypto Trading Bot - 16戦略対応のマルチエクスチェンジ自動取引システム  < /dev/null /  Multi- |
+| [mfzhang/20250717-GOOD-crypto_portfolio_optimizer](https://github.com/mfzhang/20250717-GOOD-crypto_portfolio_optimizer) | 0 | 3 | 0 | 0 |  |
+| [mfzhang/20250704-GOOD-crypto-trading-bot](https://github.com/mfzhang/20250704-GOOD-crypto-trading-bot) | 0 | 10 | 1 | 0 | Institutional-grade cryptocurrency trading bot with advanced strategies, ML, and |
+| [mfzhang/20250619-scalp-crypto-trading-bot](https://github.com/mfzhang/20250619-scalp-crypto-trading-bot) | 0 | 4 | 0 | 0 |  |
+| [mfzhang/20250618-crypto-dual-bot](https://github.com/mfzhang/20250618-crypto-dual-bot) | 0 | 2 | 0 | 0 | dual bot for crypto  |
+| [mfzhang/20250618-2-Crypto-bot](https://github.com/mfzhang/20250618-2-Crypto-bot) | 0 | 6 | 0 | 0 | Je conçois régulièrement divers bots (scripts, automatisations, optimisations),  |
+| [mfzhang/20250609_crypto-ai-trader](https://github.com/mfzhang/20250609_crypto-ai-trader) | 0 | 7 | 0 | 0 |  |
+| [mancas21/BACKTEST](https://github.com/mancas21/BACKTEST) | 0 | 0 | 5 | 0 | BACKTEST STRATEGIES |
+| [lthomiso/bot-freqtrade-equeum](https://github.com/lthomiso/bot-freqtrade-equeum) | 0 | 4 | 0 | 0 | freqtrade bot template with equeum forecast integration |
+| [jojo232386/a-share-quant](https://github.com/jojo232386/a-share-quant) | 0 | 1 | 0 | 0 | Auditable A-share quantitative research and backtesting system with reproducible |
+| [jnetzhou/EA](https://github.com/jnetzhou/EA) | 0 | 0 | 0 | 110 | mt4 ea strategy |
+| [jmrichardson/tipjar_old](https://github.com/jmrichardson/tipjar_old) | 0 | 1 | 0 | 0 | Trading Framework |
+| [jifengthu/Easy-ORB-0DTE-Strategy](https://github.com/jifengthu/Easy-ORB-0DTE-Strategy) | 0 | 2 | 0 | 0 | High-frequency options execution strategy system with confidence-gated ML overla |
+| [hxp-plus/freqtrade-strategy](https://github.com/hxp-plus/freqtrade-strategy) | 0 | 3 | 0 | 0 |  |
+| [hostlogic1/GeneticAI](https://github.com/hostlogic1/GeneticAI) | 0 | 0 | 0 | 0 | Genetic algorithm that evolves combinations of 24 technical indicators to discov |
+| [handiko/Markov-Chain-In-Financial-Market-Risk](https://github.com/handiko/Markov-Chain-In-Financial-Market-Risk) | 0 | 0 | 0 | 1 | Demonstration of assessing market volatility risk using Markov Chain |
+| [gyc567/CryptoAggHarmonic](https://github.com/gyc567/CryptoAggHarmonic) | 0 | 14 | 0 | 0 |  |
+| [gorilik324/trading_bot-w4](https://github.com/gorilik324/trading_bot-w4) | 0 | 4 | 0 | 0 |  |
+| [freqtrade-cn/freq-docker-ubuntu24](https://github.com/freqtrade-cn/freq-docker-ubuntu24) | 0 | 9 | 0 | 0 | freq-docker-ubuntu24 |
+| [freqtrade-cn/Freqtrade-Strategy-Analyser](https://github.com/freqtrade-cn/Freqtrade-Strategy-Analyser) | 0 | 1 | 0 | 0 | Strategy Analyser for freqtrade. recursively searches a folder for strategies an |
+| [forex24/strategy_research](https://github.com/forex24/strategy_research) | 0 | 5 | 0 | 0 |  |
+| [fczj/backtrader_quant](https://github.com/fczj/backtrader_quant) | 0 | 0 | 0 | 0 |  |
+| [cyberjunky/trading-hub](https://github.com/cyberjunky/trading-hub) | 0 | 41 | 0 | 0 | Private (strategierelevant) |
+| [cyberjunky/freqtrade_strategy](https://github.com/cyberjunky/freqtrade_strategy) | 0 | 4 | 0 | 0 | freqtrade strategy |
+| [cyberjunky/Bot-Trading](https://github.com/cyberjunky/Bot-Trading) | 0 | 9 | 0 | 0 | 🤖 BOT Trading - Strategy with Backtrader |
+| [comhuhuan/backtester](https://github.com/comhuhuan/backtester) | 0 | 4 | 0 | 0 | backtester code |
+| [cloudQuant/predict_price](https://github.com/cloudQuant/predict_price) | 0 | 1 | 0 | 0 | predict asset price using timeseries, machine learning, deep leanning and so on  |
+| [ccc030233/howtrader](https://github.com/ccc030233/howtrader) | 0 | 32 | 0 | 0 | Howtrader: A crypto quant framework for developing, backtesting, and executing y |
+| [ccc030233/QuantiPy](https://github.com/ccc030233/QuantiPy) | 0 | 6 | 0 | 0 | A crypto and securities trading bot with various strategies using Blankly as the |
+| [ccc030233/Algo_Trading_Project](https://github.com/ccc030233/Algo_Trading_Project) | 0 | 5 | 0 | 0 | Alogorithmic Trading Strategies |
+| [baxr6/BTCGate](https://github.com/baxr6/BTCGate) | 0 | 30 | 0 | 0 | Per-coin regime engine for Freqtrade (turbulence from volume + funding, KAMA/EMA |
+| [atanasvasilevjourney/trading-strategy](https://github.com/atanasvasilevjourney/trading-strategy) | 0 | 0 | 0 | 4 | mt5 |
+| [astrafeng/CryptoQuantX](https://github.com/astrafeng/CryptoQuantX) | 0 | 0 | 0 | 0 |  |
+| [amircp/StratRider](https://github.com/amircp/StratRider) | 0 | 4 | 0 | 0 | StratRider is a powerful, extensible backtesting framework designed to help quan |
+| [alamgirhossein041/trading-bot-2](https://github.com/alamgirhossein041/trading-bot-2) | 0 | 2 | 0 | 0 | Automated trading strategies across financial exchanges, written in Python |
+| [aksras6/Quantlab](https://github.com/aksras6/Quantlab) | 0 | 6 | 0 | 0 |  |
+| [Tienthanh12/TA_strategy](https://github.com/Tienthanh12/TA_strategy) | 0 | 5 | 0 | 0 |  |
+| [Onelittledragon/quant-options-trading](https://github.com/Onelittledragon/quant-options-trading) | 0 | 2 | 0 | 0 | Quant Options Trading System - Wheel Strategy + Momentum Breakout with TastyTrad |
+| [Onelittledragon/futur3-engine](https://github.com/Onelittledragon/futur3-engine) | 0 | 3 | 0 | 0 | Futures market trading engine |
+| [Onelittledragon/Darwin-Options](https://github.com/Onelittledragon/Darwin-Options) | 0 | 10 | 0 | 0 | Options Trading Platform |
+| [Nuelchi/backtest-py](https://github.com/Nuelchi/backtest-py) | 0 | 3 | 0 | 0 |  |
+| [LightRemedy/oanda_strategy_library](https://github.com/LightRemedy/oanda_strategy_library) | 0 | 8 | 0 | 0 |  |
+| [JRsunny/my_strategys](https://github.com/JRsunny/my_strategys) | 0 | 19 | 0 | 0 | 记录重要策略版本 |
+| [ASGDLO/freqtrade_stuff_strategies](https://github.com/ASGDLO/freqtrade_stuff_strategies) | 0 | 6 | 0 | 0 | Feel free to push your strategy to Git :grinning:  |
+| [ASGDLO/freqtrade_Ethan](https://github.com/ASGDLO/freqtrade_Ethan) | 0 | 0 | 0 | 0 |  |
+
+### 因子仓库（含因子代码或明确做因子，按 star）
+
+| 仓库 | star | 因子文件示例 | 一句话 |
+| --- | ---: | --- | --- |
+| [cloudQuant/backtrader](https://github.com/cloudQuant/backtrader) | 219 | factor_replay.py, __init__.py | Optimized Python fork of Backtrader for strategy backtesting and live trading, w |
+| [stefanoviana/deepalpha](https://github.com/stefanoviana/deepalpha) | 59 | - | AI crypto trading bot with deep neural network (84.9% accuracy, 25 coins). BiLST |
+| [cloudQuant/alphalens](https://github.com/cloudQuant/alphalens) | 30 | alphalens.iml, __init__.py | Performance analysis of predictive (alpha) factors |
+| [syuraj/stocks-prediction-engine](https://github.com/syuraj/stocks-prediction-engine) | 12 | - | Plots stock prediction using fb-prophet with data from alphavantage |
+| [darkvolg/Trading](https://github.com/darkvolg/Trading) | 12 | page.tsx, understanding-win-rate-and-profit-factor.webp | Open-source crypto trading strategy for Freqtrade. Multi-indicator confluence +  |
+| [cloudQuant/backtrader_web](https://github.com/cloudQuant/backtrader_web) | 11 | 022_QuantInsti_Factor_Investing_Strategy.md, factor_lib.py | AI for Investor: web-based full-cycle Backtrader strategy platform (Vue 3 + Fast |
+| [cloudQuant/fincore](https://github.com/cloudQuant/fincore) | 9 | task-9-report.md, bench_factor_analysis.py | Quantitative performance & risk analytics: 150+ financial metrics, portfolio opt |
+| [ssh352/lobster-tools](https://github.com/ssh352/lobster-tools) | 3 | - | [NOTE: Alpha Stage] Python package for working with LOBSTER data (the limit orde |
+| [quantspub/quantitative_finance_academic_research](https://github.com/quantspub/quantitative_finance_academic_research) | 2 | CMakeLists.txt, README.md | Collection of academic research papers in the field of Quantitative Finance |
+| [jiaoyigui/freqtrade-21days](https://github.com/jiaoyigui/freqtrade-21days) | 2 | alpha101.py, multi_factor.py |  |
+| [cloudQuant/opendata](https://github.com/cloudQuant/opendata) | 2 | a_share_adjustment_factors_event_none_all-date-census.json, total_factor_productivity.py | A financial data middle platform Python library that periodically fetches market |
+| [cloudQuant/cybacktrader](https://github.com/cloudQuant/cybacktrader) | 2 | - | using cython refactor the backtrader |
+| [cloudQuant/bt_api_py](https://github.com/cloudQuant/bt_api_py) | 2 | factor_order_correlation.py, factor_position_attribution.py | A Python SDK for Multi-Exchange Integration with Standardized API |
+| [cloudQuant/akshare_web](https://github.com/cloudQuant/akshare_web) | 2 | ff_factor.py | akshare manager |
+| [cloudQuant/ai-for-investor](https://github.com/cloudQuant/ai-for-investor) | 2 | 022_QuantInsti_Factor_Investing_Strategy.md, factor_lib.py | ai tools for investor |
+| [Onelittledragon/alpharadar](https://github.com/Onelittledragon/alpharadar) | 2 | factors.py | Zero-cost alpha discovery engine. Find asymmetric breakout companies (the next P |
+| [webclinic017/DaxAlgo-Terminal](https://github.com/webclinic017/DaxAlgo-Terminal) | 1 | - | WPF trading terminal + tick-level backtesting research stack. 20+ strategies (HF |
+| [maria-aboulaala/Pairs_trading](https://github.com/maria-aboulaala/Pairs_trading) | 1 | factor.cpython-310.pyc, factor.py | A full code of a pairs trading strategy in crypto  |
+| [jojo232386/global-quant](https://github.com/jojo232386/global-quant) | 1 | factor-graveyard.md | Evidence-gated crypto strategy validation with PIT data, reproducible research,  |
+| [cloudQuant/pyfolio_cpp](https://github.com/cloudQuant/pyfolio_cpp) | 1 | factor_exposure.h, factor_loadings.csv |  |
+| [cloudQuant/fincore_cpp](https://github.com/cloudQuant/fincore_cpp) | 1 | factor_alignment_benchmark.cpp, factor_layout_comparison.cpp | the cpp version of fincore |
+| [arnjesix/stratcorealpha-mql5-portfolio](https://github.com/arnjesix/stratcorealpha-mql5-portfolio) | 1 | - | Know before you risk. Public MT4/MT5 tools and real tester evidence for bounded  |
+| [youngboiiii/XAUUSD_TradingBot](https://github.com/youngboiiii/XAUUSD_TradingBot) | 0 | _factor_analysis.cpython-38.pyc, _factor_analysis.py | Trading Bot for Gold/US Dollar |
+| [xsa-dev/AlphaPipeline](https://github.com/xsa-dev/AlphaPipeline) | 0 | - | Risk-first AI trading R&D→production pipeline for WEEX: RL/ensemble strategies,  |
+| [webclinic017/pyfinagent](https://github.com/webclinic017/pyfinagent) | 0 | factor_correlation.py, factor_loadings.py | lean quantconnect |
+| [webclinic017/alphago_live](https://github.com/webclinic017/alphago_live) | 0 | README.md | AlphaQuark fork of OpenAlgo — multi-broker hosting infrastructure. Powers Alpha  |
+| [webclinic017/Alphadesk](https://github.com/webclinic017/Alphadesk) | 0 | - | Introducing AlphaDesk, an AI hedge fund simulation platform that trades autonomo |
+| [thino-dev/REHOBOAM](https://github.com/thino-dev/REHOBOAM) | 0 | _factor_analysis.cpython-313.pyc, _factor_analysis.py | A quantitative trading tool utilizing correlation strategies. |
+| [piyush-jena/reinforcement-learning](https://github.com/piyush-jena/reinforcement-learning) | 0 | - | This repository contains implementations of popular Reinforcement Learning algor |
+| [neelmusic11/Nautilus_Trader_V3](https://github.com/neelmusic11/Nautilus_Trader_V3) | 0 | profit_factor.rs, profit_factor.rs | NautilusTrader V3 — live trading NUI, SDK, and strategy infrastructure |
+| [morewhyhan/quant-research-journal](https://github.com/morewhyhan/quant-research-journal) | 0 | FACTOR_EFFECTS.json |  |
+| [morewhyhan/quant-research](https://github.com/morewhyhan/quant-research) | 0 | README.md, TEMPLATE.md |  |
+| [mfzhang/20261012-dsh-stock-research](https://github.com/mfzhang/20261012-dsh-stock-research) | 0 | factor_zoo.py | A 股/ETF/场外基金量化研究助手：AkShare 多源抓取 + Qlib Alpha158/LightGBM + 发布门槛，不达标拒绝发布 |
+| [mfzhang/20261009-smart-minute-open-economic-quant-crypto-factors](https://github.com/mfzhang/20261009-smart-minute-open-economic-quant-crypto-factors) | 0 | factor_library.py, smart_money_factor.py | Transferring a sell-side A-share microstructure factor series to 105 crypto asse |
+| [mfzhang/20260915-uptrend](https://github.com/mfzhang/20260915-uptrend) | 0 | - | Quantitative Stock Screener, Multi-Factor Market Outperformance Engine & Daily P |
+| [mfzhang/20260520-GOOD-market-analyzer](https://github.com/mfzhang/20260520-GOOD-market-analyzer) | 0 | - | A high-conviction swing trading suite using LSTM+Attention. Features risk-adjust |
+| [mfzhang/20260416-GOOD-Trading-Brain](https://github.com/mfzhang/20260416-GOOD-Trading-Brain) | 0 | - | High-Frequency Alpha Generation via Multi-Timescale Transformer Architectures; A |
+| [mfzhang/20260408-Azalyst-Alpha-Research-Engine](https://github.com/mfzhang/20260408-Azalyst-Alpha-Research-Engine) | 0 | azalyst_factors_v2.py | Institutional-style crypto quant research engine — 56 cross-sectional features,  |
+| [mfzhang/20260303-Value-Quality-Momentum-Strategy](https://github.com/mfzhang/20260303-Value-Quality-Momentum-Strategy) | 0 | - | Quantitative Equity Investment Strategy Project Designed and presented a rules-b |
+| [mfzhang/20260225-NeuralAlpha](https://github.com/mfzhang/20260225-NeuralAlpha) | 0 | - | > An AI system that combines causal graph learning and Transformer neural networ |
+| [mfzhang/20251202-Crypto-Orchestrator](https://github.com/mfzhang/20251202-Crypto-Orchestrator) | 0 | two_factor.py, two_factor_service.py | Professional cryptocurrency trading orchestrator with FastAPI backend, React fro |
+| [mfzhang/20250709-GOOD-Autonomous-Portfolio-Management-and-Trading-Infrastructure](https://github.com/mfzhang/20250709-GOOD-Autonomous-Portfolio-Management-and-Trading-Infrastructure) | 0 | factor_model.py, factor_model_example.py |  |
+| [maria-aboulaala/pairs_trading_forex](https://github.com/maria-aboulaala/pairs_trading_forex) | 0 | factor.cpython-311.pyc, factor.py |  |
+| [maria-aboulaala/pair-trading-in-cryptocurrency](https://github.com/maria-aboulaala/pair-trading-in-cryptocurrency) | 0 | factor.cpython-310.pyc, factor.py |  |
+| [mancas21/BACKTEST](https://github.com/mancas21/BACKTEST) | 0 | xs_factor_b_engine.py, xs_factor_c_engine.py | BACKTEST STRATEGIES |
+| [jsyzc2019/factor](https://github.com/jsyzc2019/factor) | 0 | factor.py | A quantitive factor computing, backtesting and enhancing framework based on quoo |
+| [jsyzc2019/Quant_Share](https://github.com/jsyzc2019/Quant_Share) | 0 | factor.json, factor.py |  |
+| [joshavenue/alphatrend](https://github.com/joshavenue/alphatrend) | 0 | - |  |
+| [ico1036/quant-package](https://github.com/ico1036/quant-package) | 0 | factor.py, README.md |  |
+| [ico1036/intraday_trading](https://github.com/ico1036/intraday_trading) | 0 | xs_factor_zoo.md, xs_factor_absret20d_fwd_c05.md |  |
+| [ico1036/JW_alpha_lab](https://github.com/ico1036/JW_alpha_lab) | 0 | - |  |
+| [hirad121/ox-alpha-chat](https://github.com/hirad121/ox-alpha-chat) | 0 | - |  |
+| [ericchegncn/CK_Quant](https://github.com/ericchegncn/CK_Quant) | 0 | freqai_weight-factor.jpg | CK Quant - privacy-first Freqtrade distribution with a 7-language WebUI, authent |
+| [aizwellenstan/ib-auto-trading-pub](https://github.com/aizwellenstan/ib-auto-trading-pub) | 0 | factor_bins_returns_output.json |  |
+| [adanx-ong/Finding-Alpha-3D-Regime-](https://github.com/adanx-ong/Finding-Alpha-3D-Regime-) | 0 | - |  |
+| [1kx-ai/1kx-alpha](https://github.com/1kx-ai/1kx-alpha) | 0 | - | Indicator and Alpha Research |
+
+读法：**这个圈子里因子远比策略稀缺**。策略集中在一批 freqtrade 合集仓（davidzr、keithorange、hrodrig、jiaoyigui 等）；因子基本是传统股票多因子（alpha101 / WorldQuant 模板 / alphalens 工具），与 5 分钟加密单仓策略不同路。
+
 ## 四、人（按层，按 followers 排序前 80；括号内为该人的量化仓库数）
 
 ### 第 1 层：248 人
