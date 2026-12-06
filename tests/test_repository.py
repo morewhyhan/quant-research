@@ -21,10 +21,6 @@ def documents():
         parts = path.relative_to(ROOT).parts
         if parts[:2] == ("data", "private") or parts[0] == ".git":
             continue
-        if parts[:3] == ("research", "github-quant-graph", "readmes"):
-            continue  # Third-party READMEs cloned for reading, not our documents.
-        if parts[:3] == ("research", "github-quant-graph-official", "data"):
-            continue  # Crawl cache: fetched third-party sources, not our documents.
         yield path
 
 
