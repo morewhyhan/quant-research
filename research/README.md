@@ -24,6 +24,7 @@
 | **什么样的币能赚钱（13 个事前特征 + 逐笔分桶 + 名单宽度）** | 结项（挑不出来：差异不持久、被噪声吃掉） | [report.md](coin-quality/report.md) |
 | **币安全历史 2020–2026（每月滚动前 200、固定 200）** | 结项（+307%，但收益全在 2020–2021） | [report.md](binance-full-history/report.md) |
 | **通用性：换哪一批 200 个币都能赚（按成交额切批的币安测试）** | 计划（口径已定，回测未跑） | [report.md](universality/report.md) |
+| **NFI V56 加空单（原版 + 作者空单 + 严格镜像）** | 进行中（空单不赚钱，只放大换手与回撤） | [report.md](nfi-v56/report.md) |
 | GitHub 公开策略采集（318,913 仓扫描 → 1,665 个策略） | 已迁出本仓，见 [quant-strategy-collection](https://github.com/morewhyhan/quant-strategy-collection) | — |
 
 新建研究用 [TEMPLATE.md](TEMPLATE.md)，有实际实验时填 [EXPERIMENT_TEMPLATE.md](EXPERIMENT_TEMPLATE.md)，命令见[使用说明](../仓库使用说明.md)。
