@@ -1,0 +1,696 @@
+[
+ {
+  "repo": "freqtrade/freqtrade-strategies",
+  "expect": "完整",
+  "verdict": "完整策略",
+  "npy": 69,
+  "sizeMB": 27.0,
+  "nstrat": 68,
+  "strats": [
+   {
+    "file": "user_data/strategies/Supertrend.py",
+    "cls": "Supertrend",
+    "params": 12,
+    "missing": []
+   },
+   {
+    "file": "user_data/strategies/Strategy001_custom_exit.py",
+    "cls": "Strategy001_custom_exit",
+    "params": 0,
+    "missing": []
+   },
+   {
+    "file": "user_data/strategies/Strategy003.py",
+    "cls": "Strategy003",
+    "params": 0,
+    "missing": []
+   },
+   {
+    "file": "user_data/strategies/PowerTower.py",
+    "cls": "PowerTower",
+    "params": 2,
+    "missing": []
+   }
+  ],
+  "nfrag": 0,
+  "frags": [],
+  "nsample": 0,
+  "nfact": 0,
+  "facts": [],
+  "syntax": 0,
+  "bad": [
+   [
+    "user_data/hyperopts/GodStraHo.py",
+    [
+     "skopt"
+    ]
+   ]
+  ],
+  "note": "cached"
+ },
+ {
+  "repo": "davidzr/freqtrade-strategies",
+  "expect": "完整",
+  "verdict": "完整策略",
+  "npy": 465,
+  "sizeMB": 1.9,
+  "nstrat": 466,
+  "strats": [
+   {
+    "file": "strategies/BB_RPB_TSL_BI/BB_RPB_TSL_BI.py",
+    "cls": "BB_RPB_TSL_BI",
+    "params": 62,
+    "missing": []
+   },
+   {
+    "file": "strategies/BB_RSI/BB_RSI.py",
+    "cls": "BB_RSI",
+    "params": 0,
+    "missing": []
+   },
+   {
+    "file": "strategies/Guacamole/Guacamole.py",
+    "cls": "Guacamole",
+    "params": 0,
+    "missing": []
+   },
+   {
+    "file": "strategies/Quickie/Quickie.py",
+    "cls": "Quickie",
+    "params": 0,
+    "missing": []
+   }
+  ],
+  "nfrag": 18,
+  "frags": [
+   {
+    "file": "strategies/MultiMA_TSL3/MultiMA_TSL3.py",
+    "cls": "MultiMA_TSL3a",
+    "params": 40,
+    "missing": [
+     "exit"
+    ]
+   },
+   {
+    "file": "strategies/MiniLambo/MiniLambo.py",
+    "cls": "MiniLambo_TBS",
+    "params": 16,
+    "missing": [
+     "exit"
+    ]
+   }
+  ],
+  "nsample": 1,
+  "nfact": 0,
+  "facts": [],
+  "syntax": 0,
+  "bad": [
+   [
+    "strategies/CryptoFrogHO3A3/CryptoFrogHO3A3.py",
+    [
+     "cachetools",
+     "finta",
+     "skopt"
+    ]
+   ],
+   [
+    "strategies/Dyna_opti/Dyna_opti.py",
+    [
+     "arrow"
+    ]
+   ]
+  ],
+  "note": "cached"
+ },
+ {
+  "repo": "ACodePorter/freqtrade-future",
+  "expect": "完整",
+  "verdict": "完整策略",
+  "npy": 28,
+  "sizeMB": 1.3,
+  "nstrat": 4,
+  "strats": [
+   {
+    "file": "user_data/strategies/RossCameronFuturesStrategy.py",
+    "cls": "RossCameronFuturesStrategy",
+    "params": 7,
+    "missing": []
+   },
+   {
+    "file": "user_data/strategies/SimpleFuturesStrategy.py",
+    "cls": "SimpleFuturesStrategy",
+    "params": 2,
+    "missing": []
+   },
+   {
+    "file": "user_data/strategies/AdvancedFuturesStrategy.py",
+    "cls": "AdvancedFuturesStrategy",
+    "params": 7,
+    "missing": []
+   },
+   {
+    "file": "user_data/strategies/FuturesAIRiskStrategy.py",
+    "cls": "FuturesAIRiskStrategy",
+    "params": 6,
+    "missing": []
+   }
+  ],
+  "nfrag": 0,
+  "frags": [],
+  "nsample": 0,
+  "nfact": 0,
+  "facts": [],
+  "syntax": 0,
+  "bad": [
+   [
+    "production_monitor.py",
+    [
+     "psutil"
+    ]
+   ],
+   [
+    "maintenance_system.py",
+    [
+     "psutil"
+    ]
+   ]
+  ],
+  "note": "cached"
+ },
+ {
+  "repo": "TrickBaker/freqtrade-repos",
+  "expect": "完整",
+  "verdict": "完整策略",
+  "npy": 8,
+  "sizeMB": 50.4,
+  "nstrat": 5,
+  "strats": [
+   {
+    "file": "user_data/strategies/DevilStrategy.py",
+    "cls": "DevilStra",
+    "params": 2,
+    "missing": []
+   },
+   {
+    "file": "user_data/strategies/FreqaiExampleStrategy.py",
+    "cls": "FreqaiExampleStrategy",
+    "params": 2,
+    "missing": []
+   },
+   {
+    "file": "user_data/strategies/ReinforcedQuickie.py",
+    "cls": "ReinforcedQuickie",
+    "params": 0,
+    "missing": []
+   },
+   {
+    "file": "user_data/strategies/ReinforcedSmoothScalp.py",
+    "cls": "ReinforcedSmoothScalp",
+    "params": 18,
+    "missing": []
+   }
+  ],
+  "nfrag": 0,
+  "frags": [],
+  "nsample": 1,
+  "nfact": 0,
+  "facts": [],
+  "syntax": 0,
+  "bad": [],
+  "note": "tree-raw(size=50.4MB)"
+ },
+ {
+  "repo": "14790897/freqtrade-strategy",
+  "expect": "完整",
+  "verdict": "完整策略",
+  "npy": 7,
+  "sizeMB": 0.7,
+  "nstrat": 7,
+  "strats": [
+   {
+    "file": "user_data/strategies/Scalping.py",
+    "cls": "Scalping",
+    "params": 0,
+    "missing": []
+   },
+   {
+    "file": "user_data/strategies/NASOSv5_mod4_E0V1E.py",
+    "cls": "NASOSv5_mod4_E0V1E",
+    "params": 22,
+    "missing": []
+   },
+   {
+    "file": "user_data/strategies/EV.py",
+    "cls": "EV",
+    "params": 9,
+    "missing": []
+   },
+   {
+    "file": "user_data/strategies/E0V1E.py",
+    "cls": "E0V1E",
+    "params": 7,
+    "missing": []
+   }
+  ],
+  "nfrag": 2,
+  "frags": [
+   {
+    "file": "user_data/strategies/NASOSv5_mod4_E0V1E.py",
+    "cls": "NASOSv5_mod4_E0V1E_TrailingBuyStrat",
+    "params": 22,
+    "missing": [
+     "exit"
+    ]
+   },
+   {
+    "file": "user_data/strategies/originale/NASOSv5_mod3.py",
+    "cls": "TrailingBuyStrat",
+    "params": 18,
+    "missing": [
+     "exit"
+    ]
+   }
+  ],
+  "nsample": 0,
+  "nfact": 0,
+  "facts": [],
+  "syntax": 0,
+  "bad": [],
+  "note": "cached"
+ },
+ {
+  "repo": "stash86/freqtrade-strategies",
+  "expect": "完整",
+  "verdict": "完整策略",
+  "npy": 66,
+  "sizeMB": 27.0,
+  "nstrat": 65,
+  "strats": [
+   {
+    "file": "user_data/strategies/Supertrend.py",
+    "cls": "Supertrend",
+    "params": 12,
+    "missing": []
+   },
+   {
+    "file": "user_data/strategies/Strategy001_custom_exit.py",
+    "cls": "Strategy001_custom_exit",
+    "params": 0,
+    "missing": []
+   },
+   {
+    "file": "user_data/strategies/Strategy003.py",
+    "cls": "Strategy003",
+    "params": 0,
+    "missing": []
+   },
+   {
+    "file": "user_data/strategies/PowerTower.py",
+    "cls": "PowerTower",
+    "params": 2,
+    "missing": []
+   }
+  ],
+  "nfrag": 0,
+  "frags": [],
+  "nsample": 0,
+  "nfact": 0,
+  "facts": [],
+  "syntax": 0,
+  "bad": [
+   [
+    "user_data/hyperopts/GodStraHo.py",
+    [
+     "skopt"
+    ]
+   ]
+  ],
+  "note": "cached"
+ },
+ {
+  "repo": "iterativv/NostalgiaForInfinity",
+  "expect": "完整",
+  "verdict": "完整策略",
+  "npy": 58,
+  "sizeMB": 413.7,
+  "nstrat": 8,
+  "strats": [
+   {
+    "file": "NostalgiaForInfinityX.py",
+    "cls": "NostalgiaForInfinityX",
+    "params": 0,
+    "missing": []
+   },
+   {
+    "file": "NostalgiaForInfinityX2.py",
+    "cls": "NostalgiaForInfinityX2",
+    "params": 0,
+    "missing": []
+   },
+   {
+    "file": "NostalgiaForInfinityX3.py",
+    "cls": "NostalgiaForInfinityX3",
+    "params": 682,
+    "missing": []
+   },
+   {
+    "file": "NostalgiaForInfinityX4.py",
+    "cls": "NostalgiaForInfinityX4",
+    "params": 682,
+    "missing": []
+   }
+  ],
+  "nfrag": 0,
+  "frags": [],
+  "nsample": 2,
+  "nfact": 0,
+  "facts": [],
+  "syntax": 9,
+  "bad": [
+   [
+    "NostalgiaForInfinityX.py",
+    [
+     "rapidjson"
+    ]
+   ],
+   [
+    "NostalgiaForInfinityX2.py",
+    [
+     "rapidjson"
+    ]
+   ]
+  ],
+  "note": "tree-raw(size=413.7MB)"
+ },
+ {
+  "repo": "keithorange/HUGE_FreqTrade_Strategy_Collection",
+  "expect": "完整",
+  "verdict": "完整策略",
+  "npy": 478,
+  "sizeMB": 1.8,
+  "nstrat": 479,
+  "strats": [
+   {
+    "file": "AlwaysBuy.py",
+    "cls": "AlwaysBuy",
+    "params": 0,
+    "missing": []
+   },
+   {
+    "file": "RalliV1.py",
+    "cls": "RalliV1",
+    "params": 11,
+    "missing": []
+   },
+   {
+    "file": "BinHV45.py",
+    "cls": "BinHV45",
+    "params": 3,
+    "missing": []
+   },
+   {
+    "file": "Combined_NFIv6_SMA.py",
+    "cls": "Combined_NFIv6_SMA",
+    "params": 689,
+    "missing": []
+   }
+  ],
+  "nfrag": 18,
+  "frags": [
+   {
+    "file": "BB_RPB_TSL_SMA_Tranz_TB_MOD.py",
+    "cls": "BB_RPB_TSL_Tranz_TrailingBuy",
+    "params": 481,
+    "missing": [
+     "exit"
+    ]
+   },
+   {
+    "file": "ClucHAnix_hhll.py",
+    "cls": "ClucHAnix_hhll_TB",
+    "params": 16,
+    "missing": [
+     "exit"
+    ]
+   }
+  ],
+  "nsample": 1,
+  "nfact": 0,
+  "facts": [],
+  "syntax": 0,
+  "bad": [
+   [
+    "CryptoFrogNFIHO1A.py",
+    [
+     "cachetools",
+     "finta",
+     "skopt"
+    ]
+   ],
+   [
+    "BB_RPB_TSL_SMA_Tranz_TB_MOD.py",
+    [
+     "rapidjson"
+    ]
+   ]
+  ],
+  "note": "cached"
+ },
+ {
+  "repo": "freqtrade-cn/freq-docker-ubuntu24",
+  "expect": "样例",
+  "verdict": "样例",
+  "npy": 19,
+  "sizeMB": 0.0,
+  "nstrat": 0,
+  "strats": [],
+  "nfrag": 0,
+  "frags": [],
+  "nsample": 1,
+  "nfact": 0,
+  "facts": [],
+  "syntax": 0,
+  "bad": [
+   [
+    "create_docker.py",
+    [
+     "urllib3"
+    ]
+   ]
+  ],
+  "note": "cached"
+ },
+ {
+  "repo": "vaskosmihaylov/nfi-custom-strategies",
+  "expect": "完整",
+  "verdict": "完整策略",
+  "npy": 59,
+  "sizeMB": 274.3,
+  "nstrat": 54,
+  "strats": [
+   {
+    "file": "NostalgiaForInfinityX.py",
+    "cls": "NostalgiaForInfinityX",
+    "params": 0,
+    "missing": []
+   },
+   {
+    "file": "NostalgiaForInfinityX2.py",
+    "cls": "NostalgiaForInfinityX2",
+    "params": 0,
+    "missing": []
+   },
+   {
+    "file": "NostalgiaForInfinityX3.py",
+    "cls": "NostalgiaForInfinityX3",
+    "params": 682,
+    "missing": []
+   },
+   {
+    "file": "NostalgiaForInfinityX4.py",
+    "cls": "NostalgiaForInfinityX4",
+    "params": 682,
+    "missing": []
+   }
+  ],
+  "nfrag": 1,
+  "frags": [
+   {
+    "file": "user_data/strategies/AwesomeEWOLambo/MiniLambo.py",
+    "cls": "MiniLambo_TBS",
+    "params": 21,
+    "missing": [
+     "exit"
+    ]
+   }
+  ],
+  "nsample": 2,
+  "nfact": 0,
+  "facts": [],
+  "syntax": 0,
+  "bad": [
+   [
+    "NostalgiaForInfinityX.py",
+    [
+     "rapidjson"
+    ]
+   ],
+   [
+    "NostalgiaForInfinityX2.py",
+    [
+     "rapidjson"
+    ]
+   ]
+  ],
+  "note": "tree-raw(size=274.3MB)"
+ },
+ {
+  "repo": "jmrichardson/tuneta",
+  "expect": "工具",
+  "verdict": "非策略",
+  "npy": 11,
+  "sizeMB": 0.7,
+  "nstrat": 0,
+  "strats": [],
+  "nfrag": 0,
+  "frags": [],
+  "nsample": 0,
+  "nfact": 0,
+  "facts": [],
+  "syntax": 0,
+  "bad": [
+   [
+    "setup.py",
+    [
+     "setuptools"
+    ]
+   ],
+   [
+    "tuneta/tune_ta.py",
+    [
+     "finta",
+     "tabulate",
+     "tuneta"
+    ]
+   ]
+  ],
+  "note": "cached"
+ },
+ {
+  "repo": "cloudQuant/backtrader",
+  "expect": "平台",
+  "verdict": "非策略",
+  "npy": 58,
+  "sizeMB": 472.8,
+  "nstrat": 0,
+  "strats": [],
+  "nfrag": 0,
+  "frags": [],
+  "nsample": 0,
+  "nfact": 0,
+  "facts": [],
+  "syntax": 0,
+  "bad": [
+   [
+    "backtrader/bokeh/analyzers/plot.py",
+    [
+     "backtrader",
+     "tornado"
+    ]
+   ],
+   [
+    "backtrader/bokeh/analyzers/recorder.py",
+    [
+     "backtrader"
+    ]
+   ]
+  ],
+  "note": "tree-raw(size=472.8MB)"
+ },
+ {
+  "repo": "freqtrade/freqtrade",
+  "expect": "平台",
+  "verdict": "非策略",
+  "npy": 59,
+  "sizeMB": 814.7,
+  "nstrat": 0,
+  "strats": [],
+  "nfrag": 0,
+  "frags": [],
+  "nsample": 0,
+  "nfact": 0,
+  "facts": [],
+  "syntax": 0,
+  "bad": [
+   [
+    "build_helpers/freqtrade_client_version_align.py",
+    [
+     "freqtrade_client"
+    ]
+   ],
+   [
+    "freqtrade/commands/build_config_commands.py",
+    [
+     "rich"
+    ]
+   ]
+  ],
+  "note": "tree-raw(size=814.7MB)"
+ },
+ {
+  "repo": "keithorange/PatternPy",
+  "expect": "因子",
+  "verdict": "因子",
+  "npy": 5,
+  "sizeMB": 0.4,
+  "nstrat": 0,
+  "strats": [],
+  "nfrag": 0,
+  "frags": [],
+  "nsample": 0,
+  "nfact": 1,
+  "facts": [
+   {
+    "file": "tradingpatterns/tradingpatterns.py",
+    "nfunc": 9
+   }
+  ],
+  "syntax": 0,
+  "bad": [],
+  "note": "cached"
+ },
+ {
+  "repo": "yli188/WorldQuant_alpha101_code",
+  "expect": "因子",
+  "verdict": "无法解析",
+  "npy": 2,
+  "sizeMB": 0.2,
+  "nstrat": 0,
+  "strats": [],
+  "nfrag": 0,
+  "frags": [],
+  "nsample": 0,
+  "nfact": 0,
+  "facts": [],
+  "syntax": 1,
+  "bad": [],
+  "note": "cached"
+ },
+ {
+  "repo": "pAulseperformance/awesome-pinescript",
+  "expect": "非Python",
+  "verdict": "非策略",
+  "npy": 4,
+  "sizeMB": 0.1,
+  "nstrat": 0,
+  "strats": [],
+  "nfrag": 0,
+  "frags": [],
+  "nsample": 0,
+  "nfact": 0,
+  "facts": [],
+  "syntax": 0,
+  "bad": [],
+  "note": "cached"
+ }
+]

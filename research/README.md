@@ -25,7 +25,8 @@
 | **币安全历史 2020–2026（每月滚动前 200、固定 200）** | 结项（+307%，但收益全在 2020–2021） | [report.md](binance-full-history/report.md) |
 | **通用性：换哪一批 200 个币都能赚（按成交额切批的币安测试）** | 计划（口径已定，回测未跑） | [report.md](universality/report.md) |
 | **GitHub 量化圈子图谱（从 davidzr/freqtrade-strategies 三层追踪）** | 第一轮完成（884 人 / 1,271 个量化仓库） | [report.md](github-quant-graph/report.md) |
-| **GitHub 官方仓 fork 图谱（freqtrade 两个官方仓三层）** | 结项（35,797 人 / 259 个策略类 / 仅 15 个带回测） | [report.md](github-quant-graph-official/report.md) |
+| **GitHub 官方仓 fork 图谱（freqtrade 两个官方仓三层）** | 结项（35,797 人 / 采集过程） | [report.md](github-quant-graph-official/report.md) |
+| **GitHub 公开策略全量清单（318,913 仓 AST 扫描）** | 结项（1,813 个唯一策略实现 / 298 仓 / 附 fetch_ready.sh） | [strategies.md](github-quant-graph-official/strategies.md) |
 | **GitHub 策略清单（两轮合并、按可复现性排序）** | 结项（259 行策略级清单） | [report.md](github-strategy-queue/report.md) |
 
 新建研究用 [TEMPLATE.md](TEMPLATE.md)，有实际实验时填 [EXPERIMENT_TEMPLATE.md](EXPERIMENT_TEMPLATE.md)，命令见[使用说明](../仓库使用说明.md)。
